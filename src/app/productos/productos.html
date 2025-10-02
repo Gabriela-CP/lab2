@@ -1,0 +1,22 @@
+<div class="p-6 bg-white shadow-xl rounded-xl">
+  <h2 class="text-3xl font-extrabold text-gray-800 mb-4 border-b pb-2">Inventario de Productos</h2>
+
+  <!-- Lista Ordenada  -->
+  <ol class="space-y-3 list-decimal list-inside">
+    
+    <li *ngFor="let producto of productos" class="text-lg">
+      <span class="text-gray-600">Producto: </span>
+      <strong class="text-indigo-600">{{ producto.nombre }}</strong> 
+      <span class="text-gray-600">- Stock: </span>
+      
+     
+      <span
+        [ngStyle]="{
+          'color': esStockBajo(producto.stock) ? 'rgb(220, 38, 38)' : 'rgb(5, 150, 105)',
+          'font-weight': esStockBajo(producto.stock) ? 'bold' : 'normal'
+        }">
+        {{ producto.stock }}
+      </span>
+    </li>
+  </ol>
+</div>
